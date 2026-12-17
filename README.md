@@ -4,6 +4,8 @@
 
 Сайт статический (без сборки и бэкенда) и полностью готов к публикации на **GitHub Pages**.
 
+**Живая версия:** https://paygame-bot.github.io/paygame-newyear/ (опубликовано из ветки `main`, папка `/ (root)`).
+
 ![Главная страница](screenshots/01-home.jpg)
 
 > [!IMPORTANT]
