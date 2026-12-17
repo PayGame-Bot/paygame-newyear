@@ -1,0 +1,76 @@
+name: Deploy to GitHub Pages
+
+# Автоматическая публикация на GitHub Pages при каждом пуше в main/master.
+# В настройках репозитория: Settings → Pages → Build and deployment → Source: GitHub Actions.
+#
+# Что делает workflow:
+#   1. забирает файлы репозитория;
+#   2. собирает папку _site (без README, скриншотов и служебных файлов);
+#   3. подставляет реальный адрес сайта вместо __SITE_URL__ в Open Graph / canonical метатегах;
+#   4. публикует статику на GitHub Pages.
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Collect static files
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.gitignore' \
+            --exclude '.gitattributes' \
+            --exclude '_site' \
+            --exclude 'README.md' \
+            --exclude 'CHAT_SUMMARY.md' \
+            --exclude 'screenshots' \
+            ./ _site/
+          echo "--- files to deploy ---"
+          find _site -maxdepth 2 -type f | sort
+
+      - name: Inject absolute URLs (Open Graph / canonical)
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          echo "Site URL: ${SITE_URL}"
+          grep -rl '__SITE_URL__' _site | xargs -r sed -i "s|__SITE_URL__|${SITE_URL}|g"
+          echo "--- meta tags after injection ---"
+          grep -E 'og:(url|image)|rel="canonical"' _site/index.html
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
