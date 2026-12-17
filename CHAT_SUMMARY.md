@@ -4,7 +4,7 @@
 > **Рабочая папка проекта:** `C:\Users\Asus\OneDrive\Документы\Проект по умолчанию\paygame-newyear\`  
 > **Статус:** все просьбы пользователя выполнены, тесты зелёные, сайт **опубликован на GitHub Pages**. Этот файл — сжатая выжимка диалога и технического состояния, чтобы другая модель в новой сессии могла продолжить работу без чтения всей переписки.
 
-> **Живой сайт:** https://paygame-bot.github.io/paygame-newyear/ (репозиторий `PayGame-Bot/paygame-newyear`, публичный, Pages включён из ветки `main` / `/ (root)`).
+> **Живой сайт:** https://paygame-bot.github.io/paygame-newyear/ (репозиторий `PayGame-Bot/paygame-newyear`, публичный, Pages включён из ветки `main` / `/ (root)`). Обложки игр в `GAMES` используют полноразмерные URL CDN (без `_small`) — иконки чёткие; все 10 скриншотов README пересняты и загружены.
 > Загрузка файлов сделана через веб-интерфейс GitHub (во встроенном браузере), т.к. Git/GitHub CLI не установлены, а встроенный вход по паролю/Google заблокирован. Метатеги `og:url`, `og:image`, `twitter:image` и `canonical` заменены с `__SITE_URL__` на реальный адрес. Workflow `.github/workflows/deploy.yml` лежит в репозитории, но не используется (деплой из ветки).
 
 ---
@@ -195,8 +195,8 @@ node make-shots.mjs 2>&1 | Out-File -Encoding utf8 shots-out.txt
 - Все пункты 1–6 из раздела 2 выполнены.
 - Последние прогоны после добавления снежных рамок и МСК-дат:
   - `interact2.mjs` — **114 PASS / 0 FAIL**, `ERRORS []` (тест «advent today door prize» теперь проверяет окошко по МСК, а не захардкоженное 16-е);
-  - `verify-site.mjs` — **17 PASS / 0 FAIL**;
-  - `make-shots.mjs` — `ERRORS []`, все 10 скриншотов сгенерированы заново.
+  - `verify-site.mjs` — **17 PASS / 0 FAIL** (обновлён под реальный `SITE_URL` после публикации);
+  - `make-shots.mjs` — `ERRORS []`, все 10 скриншотов сгенерированы заново и загружены на GitHub.
 - Незавершённых задач нет. При дальнейших правках `index.html`/ассетов: перезапустить `verify-site.mjs`, затем `make-shots.mjs`, при необходимости `interact2.mjs` и `mobile.mjs`.
 
 ---
