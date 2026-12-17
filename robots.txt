@@ -1,0 +1,6 @@
+# PayGame — Новогодняя тема (неофициальный демо-концепт).
+# Демо с символикой PayGame не должно конкурировать с paygame.ru в поисковой выдаче,
+# поэтому индексация закрыта. Если хотите, чтобы GitHub Pages индексировал сайт,
+# удалите этот файл и строку <meta name="robots" content="noindex, nofollow"> в index.html.
+User-agent: *
+Disallow: /

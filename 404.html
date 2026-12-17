@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — страница растаяла · PayGame (демо)</title>
+<meta name="description" content="Страница не найдена. Неофициальный демо-пример новогодней темы PayGame.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16171c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316171c'/%3E%3Cpath fill='%23FF4A4A' d='M0.27 6.562A80 80 0 0 0 1.709 16.45A70.4 70.4 0 0 1 53.213 12.872A70.4 70.4 0 0 1 51.3 20.66A62.4 62.4 0 0 0 3.792 24.339A80 80 0 0 0 32 64A80 80 0 0 0 53.026 40.44A44.8 44.8 0 0 0 28.566 35.332A62.4 62.4 0 0 0 37.533 45.72A70.4 70.4 0 0 1 32 51.499A70.4 70.4 0 0 1 16.143 29.638A52.8 52.8 0 0 1 56.72 33.344A80 80 0 0 0 63.73 6.562A80 80 0 0 0 0.27 6.562Z' transform='translate(14 12) scale(0.56)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Onest:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:84px 20px 40px;position:relative;overflow-x:hidden;background:#16171c;color:#d0d2de;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;background:
+    radial-gradient(760px 480px at 8% -8%,rgba(63,140,255,.22),transparent 62%),
+    radial-gradient(720px 480px at 94% -6%,rgba(122,85,255,.24),transparent 62%),
+    radial-gradient(680px 480px at 82% 112%,rgba(255,87,34,.18),transparent 62%),
+    radial-gradient(520px 380px at 10% 112%,rgba(64,193,112,.1),transparent 62%)}
+  /* Гирлянда сверху */
+  .garland{position:fixed;left:0;right:0;top:0;height:44px;z-index:2;pointer-events:none}
+  .garland::before{content:'';position:absolute;left:0;right:0;top:20px;height:2px;background:rgba(255,255,255,.1)}
+  .garland .gl{display:flex;justify-content:space-between;padding:10px 20px 0}
+  .garland i{width:11px;height:15px;border-radius:50% 50% 46% 46%;background:var(--c);box-shadow:0 0 16px 3px var(--c);animation:tw 2.2s ease-in-out infinite;animation-delay:var(--dl)}
+  @keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+  /* Снег */
+  .snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .flake{position:absolute;top:-8vh;left:var(--x);color:#fff;font-family:'Segoe UI Symbol','Apple Symbols',sans-serif;line-height:1;font-size:var(--size);opacity:var(--o);animation:fall var(--dur) linear var(--delay) infinite}
+  .flake.dot{border-radius:50%;background:#fff;width:var(--size);height:var(--size);font-size:0}
+  @keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(var(--drift),112vh,0) rotate(300deg)}}
+  /* Контент */
+  .card{position:relative;z-index:3;width:100%;max-width:660px;text-align:center}
+  .flake-big{display:inline-block;font-family:'Segoe UI Symbol','Apple Symbols',sans-serif;font-size:74px;line-height:1;color:#bfe4ff;text-shadow:0 0 34px rgba(107,197,255,.75);animation:float 4.5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+  .code{margin:2px 0 0;font:900 clamp(96px,22vw,168px)/0.92 'Onest','Nunito Sans',system-ui,sans-serif;letter-spacing:-6px;background:linear-gradient(100deg,#ffb057 0%,#ff5722 38%,#c084fc 72%,#6bc5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 44px rgba(255,111,61,.28))}
+  h1{margin:14px 0 0;font:900 clamp(24px,4.6vw,36px)/1.15 'Onest','Nunito Sans',system-ui,sans-serif;color:#f4f6ff;letter-spacing:-.6px}
+  .lead{margin:14px auto 0;max-width:520px;font-size:16.5px;line-height:1.55;font-weight:600;color:#a7adc6}
+  .lead b{color:#e8eaf6;font-weight:800}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:14px;border:1px solid transparent;font:800 15px/1 'Nunito Sans',system-ui,sans-serif;text-decoration:none;color:#eef0fa;background:linear-gradient(95deg,#ff5722,#ff7f3f);box-shadow:0 14px 30px -14px rgba(255,111,61,.85);transition:transform .12s,filter .15s,background .15s}
+  .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;border-color:#363a50;color:#c8cbdc;box-shadow:none}
+  .btn.ghost:hover{background:#20222e;border-color:#4a4f6b}
+  .hint{margin-top:26px;font-size:13.5px;font-weight:700;color:#777d98}
+  .hint a{color:#ffb27a;text-decoration:none;border-bottom:1px dashed rgba(255,178,122,.45)}
+  .hint a:hover{color:#ffd0aa}
+  .demo{margin-top:10px;font-size:12.5px;font-weight:700;color:#5f6580}
+  .brand{display:inline-flex;align-items:center;margin-bottom:22px;text-decoration:none;filter:drop-shadow(0 10px 26px rgba(18,19,26,.5))}
+  .brand svg{height:30px;width:auto;display:block}
+  @media(max-width:520px){.card{padding-top:6px}.flake-big{font-size:58px}.code{letter-spacing:-4px}.actions .btn{flex:1 1 100%}}
+  @media(prefers-reduced-motion:reduce){.flake,.flake-big,.garland i{animation:none}.flake{display:none}}
+</style>
+</head>
+<body>
+  <div class="garland" aria-hidden="true"><div class="gl" id="garland"></div></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="card">
+    <a class="brand" href="/" id="brandLink" aria-label="PayGame — на главную">
+      <svg viewBox="0 0 135 26" role="img" aria-label="PayGame" xmlns="http://www.w3.org/2000/svg"><path fill="#FF4A4A" fill-rule="evenodd" d="M0.27 6.562A80 80 0 0 0 1.709 16.45A70.4 70.4 0 0 1 53.213 12.872A70.4 70.4 0 0 1 51.3 20.66A62.4 62.4 0 0 0 3.792 24.339A80 80 0 0 0 32 64A80 80 0 0 0 53.026 40.44A44.8 44.8 0 0 0 28.566 35.332A62.4 62.4 0 0 0 37.533 45.72A70.4 70.4 0 0 1 32 51.499A70.4 70.4 0 0 1 16.143 29.638A52.8 52.8 0 0 1 56.72 33.344A80 80 0 0 0 63.73 6.562A80 80 0 0 0 0.27 6.562Z" transform="scale(0.40625)" clip-rule="evenodd"></path><path fill="#FFFFFF" fill-rule="evenodd" d="M38.69 6C40.29 6 41.33 6.53 42 7.26C42.59 7.92 43 9 43 10.65C43 12 42.65 13.03 42 13.59C41.34 14.2 40.29 15 38.69 15H33V19H30L30 6H38.69ZM38.53 9C40.5 9 40.5 12 38.53 12L33 12L33 9L38.53 9ZM45 10.48L45 19H48V15H55V19H58V10.39C57.93 9 57.43 8 56.79 7.3C56.21 6.6 55.31 6.11 54.02 6H49.18C47.73 6.05 46.76 6.55 46.11 7.25C45.45 7.95 45.07 9 45 10.48ZM49.48 9C48.93 9 48.6 9 48.35 9C48.1 9.38 48 10 48 11V12H55V11C55 10 54.79 9.46 54.57 9C54.32 9 53.92 9 53.42 9H49.48ZM73 6V16.25C73 17.12 72.61 17.6 72.32 18.03C71.97 18.46 71.38 18.89 70.58 19H60V16H68.25C68.69 16 69.3 16 69.56 15.85C69.82 15.69 70 15.48 70 15.1C70 15 70 14 70 14H63.79C62.36 14 61.46 13.56 60.79 12.91C60.11 12.25 60 11.7 60 10.33V6H63V9C63 9.33 63.13 9.91 63.32 10.33C63.52 10.75 63.88 11 64.26 11H70V6H73ZM85 15C84 15 82 13.2 82 12H88V19H78.73C77.47 19 76.49 18.24 75.92 17.16C75.29 16 75 15.06 75 12.8C75 10.9 75.33 9 75.99 7.84C76.65 6.71 77.28 6 78.73 6H88V9H80.42C78.59 9 78 9.61 78 12.8C78 15.3 78.34 16 80.42 16H85V15ZM90 10.48L90 19H93V15H100V19H103V10.39C102.93 9 102.43 8 101.79 7.3C101.21 6.6 100.31 6.11 99.02 6H94.18C92.73 6.05 91.76 6.55 91.11 7.25C90.45 7.95 90.07 9 90 10.48ZM94.48 9C93.93 9 93.6 9 93.35 9C93.1 9.38 93 10 93 11V12H100V11C100 10 99.79 9.46 99.57 9C99.32 9 98.92 9 98.42 9H94.48ZM105 19V6H116.25C117.44 6 118.45 6.16 119.12 6.86C119.79 7.56 120 8.57 120 9.95V19H117V11C117 10 116.81 9 116.25 9H114V19H111V9H108V19H105ZM125.55 19H135V16C132.62 16 128.75 16 126.46 16C125.44 16 125 15.17 125 14H135V11H125C125 10 125.42 9 126.46 9H135V6H125.88C124.51 6.05 123.56 6.66 122.95 7.82C122.28 9 121.95 11 122 12.83C122 15.11 122.29 16.08 122.91 17.24C123.43 18.28 124.34 18.89 125.55 19Z" clip-rule="evenodd"></path></svg>
+    </a>
+    <div><span class="flake-big" aria-hidden="true">❄</span></div>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Эта страница растаяла, как снежинка</h1>
+    <p class="lead">Такого адреса нет — возможно, ссылка устарела или в ней опечатка. Зато <b>главная</b>, <b>профиль</b> и <b>настройки</b> демо-версии на месте.</p>
+    <div class="actions">
+      <a class="btn" id="homeLink" href="/">На главную</a>
+      <a class="btn ghost" id="profileLink" href="/#profile">Открыть профиль</a>
+    </div>
+    <p class="hint">Потерялись? Загляните в <a id="adventLink" href="/#home">новогодний адвент</a> — там промокод на −10%.</p>
+    <p class="demo">Неофициальный демо-пример новогодней темы · не является сайтом paygame.ru</p>
+  </main>
+
+<script>
+(function () {
+  'use strict';
+  // Корень сайта. При публикации через GitHub Actions workflow подставляет сюда
+  // абсолютный адрес (https://username.github.io/repo). Если страница открыта без
+  // такой подстановки (ручная публикация из ветки), определяем адрес эвристикой:
+  // для project-страниц GitHub Pages это /<репозиторий>/, для остальных — /.
+  var injected = '__SITE_URL__', base;
+  if (injected.indexOf('http') === 0) {
+    base = injected.replace(/\/+$/, '') + '/';
+  } else {
+    var host = location.hostname, seg = location.pathname.split('/')[1] || '', user = '';
+    base = '/';
+    if (/\.github\.io$/i.test(host)) {
+      user = host.split('.')[0].toLowerCase();
+      if (seg && seg.toLowerCase() !== user && seg !== '404.html') base = '/' + seg + '/';
+    }
+  }
+  document.getElementById('homeLink').href = base;
+  document.getElementById('brandLink').href = base;
+  document.getElementById('profileLink').href = base + '#profile';
+  document.getElementById('adventLink').href = base + '#home';
+
+  // Гирлянда
+  var colors = ['#ff5a5f', '#ffd166', '#6ee7b7', '#6bc5ff', '#c084fc'], g = document.getElementById('garland'), gh = '';
+  var n = Math.max(18, Math.min(46, Math.floor(window.innerWidth / 36)));
+  for (var i = 0; i < n; i++) gh += '<i style="--c:' + colors[i % colors.length] + ';--dl:-' + (Math.random() * 2.2).toFixed(2) + 's"></i>';
+  g.innerHTML = gh;
+
+  // Снежинки (если пользователь не просил уменьшить анимацию)
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var box = document.getElementById('snow'), frag = document.createDocumentFragment();
+  var count = window.innerWidth < 520 ? 22 : window.innerWidth < 900 ? 32 : 46;
+  for (var k = 0; k < count; k++) {
+    var f = document.createElement('span'), dot = Math.random() < 0.36;
+    f.className = 'flake' + (dot ? ' dot' : '');
+    var size = dot ? 2 + Math.random() * 3.5 : 8 + Math.random() * 12;
+    var dur = 8 + Math.random() * 12;
+    f.style.cssText = '--x:' + (Math.random() * 100).toFixed(1) + 'vw;--size:' + size.toFixed(1) + 'px;--o:' +
+      (dot ? 0.3 + Math.random() * 0.4 : 0.35 + Math.random() * 0.5).toFixed(2) + ';--dur:' + dur.toFixed(1) +
+      's;--delay:-' + (Math.random() * dur).toFixed(1) + 's;--drift:' + (Math.random() * 110 - 55).toFixed(0) + 'px';
+    if (!dot) f.textContent = '❄';
+    frag.appendChild(f);
+  }
+  box.appendChild(frag);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Единые переводы строк LF для текстовых файлов репозитория
+* text=auto eol=lf
+
+# Бинарные ассеты не трогаем
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.webp binary
